@@ -70,8 +70,14 @@ export function Header() {
 
   const handleLogout = () => {
     console.log("[v0] Cerrando sesión...")
+    setIsAuthenticated(false)
+    setUser(null)
+    setIsAdmin(false)
+    setShowUserMenu(false)
+
     authManager.logout()
-    window.location.reload()
+
+    window.location.href = "/"
   }
 
   const handleViewProfile = () => {

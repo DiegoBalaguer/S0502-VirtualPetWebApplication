@@ -140,7 +140,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
       className="min-h-screen w-full flex items-center justify-center p-4"
       style={{
         backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url(/images/login-background-roman.jpg)`,
-        backgroundSize: "cover",
+        backgroundSize: "90% auto",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
         backgroundAttachment: "fixed",

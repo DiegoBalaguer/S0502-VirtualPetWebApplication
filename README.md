@@ -135,7 +135,8 @@ Este proyecto combina tecnologías modernas tanto en el backend como en el front
 * **Spring Boot 3**
 * **Spring Data JPA**
 * **Spring Security + JWT**
-* **MySQL**
+* **MySQL (instancia en Clever)**
+* **Render (instancia del backend publicada)**
 * **React (con V0 IA para diseño de componentes)**
 * **Swagger / OpenAPI**
 * **JUnit & Mockito**

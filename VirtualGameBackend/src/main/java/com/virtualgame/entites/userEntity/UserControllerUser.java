@@ -50,7 +50,7 @@ public class UserControllerUser {
     @Operation(summary = "Api for change password of user logged.", description = "Change password by user logged.")
     @ApiResponse(responseCode = "204", description = "OK")
     @ApiResponse(responseCode = "404", description = "NOT FOUND")
-    @PatchMapping("/password")
+    @PutMapping("/password")
     public ResponseEntity<Void> updatePassword(@Valid @RequestBody UserUpdatePasswordDto dto) {
         Long userId = currentUserService.getCurrentUserId();
         userServiceImpl.updatePassword(userId, userId, dto);

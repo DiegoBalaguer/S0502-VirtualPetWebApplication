@@ -50,7 +50,7 @@ export function PetsListPage() {
   const user = authManager.getCurrentUser()
 
   useEffect(() => {
-    if (user) {
+    if (user && authManager.isAuthenticated()) {
       loadPets()
       loadDangerParams()
     } else {
@@ -86,13 +86,15 @@ export function PetsListPage() {
   }
 
   const loadPets = async () => {
-    if (!user) {
+    if (!user || !authManager.isAuthenticated()) {
+      setIsLoading(false)
       return
     }
 
     try {
       const token = authManager.getToken()
       if (!token) {
+        setIsLoading(false)
         return
       }
 
@@ -106,7 +108,7 @@ export function PetsListPage() {
       })
 
       if (response.status === 401 || response.status === 403) {
-        authManager.logout()
+        setIsLoading(false)
         return
       }
 
@@ -115,13 +117,19 @@ export function PetsListPage() {
         setPets(petsData)
       }
     } catch (error) {
-      console.error("Error loading pets:", error)
+      if (authManager.isAuthenticated()) {
+        console.error("Error loading pets:", error)
+      }
     } finally {
       setIsLoading(false)
     }
   }
 
   const loadDangerParams = async () => {
+    if (!authManager.isAuthenticated()) {
+      return
+    }
+
     try {
       const token = authManager.getToken()
       if (!token) {
@@ -162,7 +170,9 @@ export function PetsListPage() {
         setDangerParams(dangerParamsObj)
       }
     } catch (error) {
-      console.error("Error loading danger params:", error)
+      if (authManager.isAuthenticated()) {
+        console.error("Error loading danger params:", error)
+      }
     }
   }
 

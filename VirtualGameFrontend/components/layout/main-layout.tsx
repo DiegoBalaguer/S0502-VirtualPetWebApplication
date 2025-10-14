@@ -24,6 +24,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       return authenticated
     } catch (error) {
       console.error("[v0] Error verificando autenticación:", error)
+      authManager.logout()
       setIsAuthenticated(false)
       return false
     }

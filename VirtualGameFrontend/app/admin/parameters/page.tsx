@@ -5,7 +5,7 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { MainLayout } from "@/components/layout/main-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -230,40 +230,56 @@ export default function AdminParametersPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {parameters.map((parameter) => (
-            <Card key={parameter.id} className="cyber-border">
-              <CardHeader>
-                <CardTitle className="text-lg">{parameter.keyName}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2 mb-4">
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-semibold">Valor:</span> {parameter.keyValue}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-semibold">Tipo:</span> {parameter.keyType}
-                  </p>
-                  {parameter.keyDescription && (
-                    <p className="text-sm text-muted-foreground">
-                      <span className="font-semibold">Descripción:</span> {parameter.keyDescription}
-                    </p>
-                  )}
+        <Card className="cyber-border">
+          <CardContent className="p-0">
+            <div className="divide-y divide-border">
+              {/* Header de la lista */}
+              <div className="grid grid-cols-12 gap-4 p-4 bg-muted/30 font-semibold text-base">
+                <div className="col-span-3">Nombre</div>
+                <div className="col-span-1">Tipo</div>
+                <div className="col-span-3">Valor</div>
+                <div className="col-span-4">Descripción</div>
+                <div className="col-span-1 text-right">Acciones</div>
+              </div>
+
+              {/* Filas de parámetros */}
+              {parameters.length === 0 ? (
+                <div className="p-8 text-center text-muted-foreground">
+                  No hay parámetros configurados. Crea uno nuevo para comenzar.
                 </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => handleEdit(parameter)} className="flex-1">
-                    <Pencil className="w-4 h-4 mr-1" />
-                    Editar
-                  </Button>
-                  <Button variant="destructive" size="sm" onClick={() => handleDelete(parameter.id)} className="flex-1">
-                    <Trash2 className="w-4 h-4 mr-1" />
-                    Eliminar
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+              ) : (
+                parameters.map((parameter) => (
+                  <div
+                    key={parameter.id}
+                    className="grid grid-cols-12 gap-4 p-4 hover:bg-muted/20 transition-colors items-center"
+                  >
+                    <div className="col-span-3 font-medium text-foreground text-base">{parameter.keyName}</div>
+                    <div className="col-span-1 text-base text-muted-foreground">
+                      <span className="px-2 py-1 bg-primary/10 text-primary rounded text-xs">{parameter.keyType}</span>
+                    </div>
+                    <div className="col-span-3 text-base text-foreground truncate" title={parameter.keyValue}>
+                      {parameter.keyValue}
+                    </div>
+                    <div
+                      className="col-span-4 text-base text-muted-foreground truncate"
+                      title={parameter.keyDescription}
+                    >
+                      {parameter.keyDescription || "-"}
+                    </div>
+                    <div className="col-span-1 flex gap-2 justify-end">
+                      <Button variant="outline" size="sm" onClick={() => handleEdit(parameter)}>
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                      <Button variant="destructive" size="sm" onClick={() => handleDelete(parameter.id)}>
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogContent>
